@@ -19,9 +19,9 @@ Microsoft's framework for building, orchestrating, and deploying AI agents and m
 | Status | Pull request | What it changed |
 |---|---|---|
 | **Merged** | [#8231](https://github.com/microsoft/agent-framework/pull/8231) Wake workflow streaming on iteration completion | Replaced an up-to-50 ms polling wait between supersteps in the Python workflow runner with an immediate completion signal, so fast executors are no longer throttled. |
-| In review | [#8232](https://github.com/microsoft/agent-framework/pull/8232) Container-hosted workflow sample (.NET) | Runnable ASP.NET Core workflow hosted in a non-root Linux container, verifiable end to end without model credentials. |
-| In review | [#8437](https://github.com/microsoft/agent-framework/pull/8437) Clarify Harness client API selection (.NET) | Documents how the Harness client selects Responses or Chat Completions before users configure reasoning and tools. |
-| In review | [#8438](https://github.com/microsoft/agent-framework/pull/8438) Cumulative Harness console session tokens (.NET) | Shows total token usage per agent session alongside the latest-call counts. |
+| In&nbsp;review | [#8232](https://github.com/microsoft/agent-framework/pull/8232) Container-hosted workflow sample (.NET) | Runnable ASP.NET Core workflow hosted in a non-root Linux container, verifiable end to end without model credentials. |
+| In&nbsp;review | [#8437](https://github.com/microsoft/agent-framework/pull/8437) Clarify Harness client API selection (.NET) | Documents how the Harness client selects Responses or Chat Completions before users configure reasoning and tools. |
+| In&nbsp;review | [#8438](https://github.com/microsoft/agent-framework/pull/8438) Cumulative Harness console session tokens (.NET) | Shows total token usage per agent session alongside the latest-call counts. |
 
 ### [Microsoft Agent Governance Toolkit](https://github.com/microsoft/agent-governance-toolkit)
 
@@ -32,7 +32,7 @@ Policy enforcement, zero-trust identity, execution sandboxing, and reliability e
 | **Merged** | [#3909](https://github.com/microsoft/agent-governance-toolkit/pull/3909) Bind sidecar decisions to policy-load provenance | Every governance decision now identifies the exact policy set that was loaded, including files that failed to load, through a content-addressed manifest. |
 | **Merged** | [#3572](https://github.com/microsoft/agent-governance-toolkit/pull/3572) Preserve audit verification across rollover | Keeps the Claude Code hash-chained audit log verifiable after rollover; previously verification broke permanently and the fail-closed path denied every later decision. |
 | **Merged** | [#3573](https://github.com/microsoft/agent-governance-toolkit/pull/3573) Scope relay inbox deduplication per recipient | Closed a bug that let one sender suppress offline message delivery to a different recipient. |
-| In review | [#3910](https://github.com/microsoft/agent-governance-toolkit/pull/3910) Preserve native execution identity in governance evidence | Carries native Agent Framework call and session IDs into hash-covered governance audit records. |
+| In&nbsp;review | [#3910](https://github.com/microsoft/agent-governance-toolkit/pull/3910) Preserve native execution identity in governance evidence | Carries native Agent Framework call and session IDs into hash-covered governance audit records. |
 
 ## Open Standards & Community Contributions
 
