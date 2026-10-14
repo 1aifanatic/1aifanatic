@@ -10,19 +10,29 @@ My current technical interests include agentic automation, WebMCP, agent reliabi
 
 ## Open-Source Contributions
 
-**37 merged pull requests across 7 upstream projects, with 36 more in review** (as of 5 October 2026). All of it upstream, in the projects themselves — not in forks.
+**39 merged pull requests across 8 upstream projects, plus 68 open PRs: 46 non-draft and 22 drafts** (as of 14 October 2026).
 
-| Project | Merged | In review | What I work on there |
-|---|---:|---:|---|
-| [microsoft/agent-governance-toolkit](https://github.com/microsoft/agent-governance-toolkit) | 15 | 1 | Audit-trail integrity, policy engine, SLO and burn-rate alerting, decision provenance |
-| [BasedHardware/omi](https://github.com/BasedHardware/omi) | 9 | 1 | Streaming-transcription correctness across the Python, Go, C++, TypeScript and React Native SDKs |
-| [microsoft/agent-framework](https://github.com/microsoft/agent-framework) | 6 | 14 | Python workflow runtime, plus .NET samples and documentation |
-| [webmachinelearning/webmcp](https://github.com/webmachinelearning/webmcp) (W3C) | 3 | — | Specification prose for tool lifecycle and execution behavior |
-| [mvanhorn/cli-printing-press](https://github.com/mvanhorn/cli-printing-press) | 2 | — | CLI specification documentation |
-| [openai/openai-agents-python](https://github.com/openai/openai-agents-python) | 1 | — | Encrypted session memory |
-| [UiPath/uipath-langchain-python](https://github.com/UiPath/uipath-langchain-python) | 1 | 2 | Coded-agent sample for AML alert triage |
+Counts cover public PRs authored by me in upstream repositories outside my own account and organizations I administer. Open PRs and drafts are separate from merged contributions.
 
-Also in review: [Google ADK](https://github.com/google/adk-python) (5, plus 6 bug reports), [OpenTelemetry GenAI semantic conventions](https://github.com/open-telemetry/semantic-conventions-genai) (5), [AG-UI](https://github.com/ag-ui-protocol/ag-ui) (3), [MCP C# SDK](https://github.com/modelcontextprotocol/csharp-sdk) (2), [LlamaIndex](https://github.com/run-llama/llama_index) (2).
+| Project | Merged | Open (non-draft) | Drafts | What I work on there |
+|---|---:|---:|---:|---|
+| [microsoft/agent-governance-toolkit](https://github.com/microsoft/agent-governance-toolkit) | 15 | 0 | 1 | Audit-trail integrity, policy engine, SLO and burn-rate alerting, decision provenance |
+| [BasedHardware/omi](https://github.com/BasedHardware/omi) | 9 | 1 | 0 | Streaming-transcription correctness across the Python, Go, C++, TypeScript and React Native SDKs |
+| [microsoft/agent-framework](https://github.com/microsoft/agent-framework) | 7 | 8 | 7 | Python workflow runtime, group-chat filtering, .NET Harness instructions, samples and documentation |
+| [webmachinelearning/webmcp](https://github.com/webmachinelearning/webmcp) (W3C) | 3 | 0 | 0 | Specification prose for tool lifecycle and execution behavior |
+| [mvanhorn/cli-printing-press](https://github.com/mvanhorn/cli-printing-press) | 2 | 0 | 0 | CLI specification documentation |
+| [openai/openai-agents-python](https://github.com/openai/openai-agents-python) | 1 | 0 | 0 | Encrypted session memory |
+| [UiPath/uipath-langchain-python](https://github.com/UiPath/uipath-langchain-python) | 1 | 2 | 0 | Coded-agent sample for AML alert triage |
+| [iii-hq/iii](https://github.com/iii-hq/iii) | 1 | 4 | 0 | Python schema inference, worker lifecycle, ZIP packages and observability |
+| [stablyai/orca](https://github.com/stablyai/orca) | 0 | 15 | 4 | Worker orchestration, session caches, Git/WSL integration and desktop tooling |
+| [run-llama/llama_index](https://github.com/run-llama/llama_index) | 0 | 2 | 10 | Async embeddings, parser IDs, retry behavior and tool integrations |
+| [open-telemetry/semantic-conventions-genai](https://github.com/open-telemetry/semantic-conventions-genai) | 0 | 5 | 0 | GenAI observability conventions |
+| [google/adk-python](https://github.com/google/adk-python) | 0 | 3 | 0 | REST/OpenAPI tools and integration correctness |
+| [ag-ui-protocol/ag-ui](https://github.com/ag-ui-protocol/ag-ui) | 0 | 3 | 0 | Agent-to-UI protocol integrations |
+| [modelcontextprotocol/csharp-sdk](https://github.com/modelcontextprotocol/csharp-sdk) | 0 | 2 | 0 | MCP C# SDK correctness |
+| [stephengpope/thepopebot](https://github.com/stephengpope/thepopebot) | 0 | 1 | 0 | Windows skill installation and search-tool activation |
+
+I also filed [six Google ADK bug reports](https://github.com/google/adk-python/issues?q=is%3Aissue+author%3A1aifanatic), covering credential mutation, parameter serialization, OpenAPI overrides and error handling.
 
 ### What these changes actually fixed
 
@@ -35,20 +45,22 @@ Also in review: [Google ADK](https://github.com/google/adk-python) (5, plus 6 bu
 - **A polling delay dominated fast workflows.** The Python workflow runner waited up to 50 ms for another event before noticing a step had finished. [#8231](https://github.com/microsoft/agent-framework/pull/8231)
 - **Stopping a transcription session dropped speech that had already been accepted.** Nine fixes across five language SDKs covering cancellation, draining, and shutdown ordering. [#20407](https://github.com/BasedHardware/omi/pull/20407), [#20233](https://github.com/BasedHardware/omi/pull/20233), [#20247](https://github.com/BasedHardware/omi/pull/20247)
 - **Invalid configuration failed late, mid-run, instead of at startup.** Union-typed settings kept raw environment strings instead of being validated. [#8926](https://github.com/microsoft/agent-framework/pull/8926)
+- **Default Harness instructions requested private reasoning.** The .NET defaults now request concise progress updates and high-level explanations, with matching sample guidance and API baselines. [#9004](https://github.com/microsoft/agent-framework/pull/9004)
+- **Bare Python containers produced no function schema.** The iii Python SDK now recognizes `dict` and `list` annotations, including nullable forms, so request and response schemas include them. [#2317](https://github.com/iii-hq/iii/pull/2317)
 
 ### Why this work is worth something
 
 - **It is upstream.** Maintainers at Microsoft, OpenAI, UiPath and the W3C WebMCP group reviewed and merged these changes into their own projects. That is an external judgement of the work, not a self-assessment.
 - **It lands in the failure modes nobody sees until they matter** — audit logs that stop being verifiable, alerts that never fire, encrypted history destroyed on a bad key, transcripts lost on shutdown. These are exactly the defects that make agent systems untrustworthy in production.
 - **The fixes are reasoned from root cause, not symptom.** Several began as someone else's bug report or RFC, and the merged change credits that origin.
-- **Each one ships with a regression test** that fails before the change and passes after, so the behavior cannot quietly revert.
+- **Behavioral fixes include targeted regression coverage where applicable.** Specification and documentation contributions are checked against the behavior they describe.
 - **It spans the stack and the ecosystem** — Python, .NET, TypeScript, Go and C++, across agent runtimes, governance and policy enforcement, observability conventions, and Web standards.
 - **Three of them are specification text**, not code: merged prose in W3C WebMCP shapes how every implementer builds agent-facing tools, not just one codebase.
 
 ## Open Standards & Community Contributions
 
 - **Merged WebMCP specification contributions (W3C Web Machine Learning):** [Clarify observation context management](https://github.com/webmachinelearning/webmcp/pull/264), [Document dynamic tool definition patterns](https://github.com/webmachinelearning/webmcp/pull/310), and [Clarify execution behavior after tool unregistration](https://github.com/webmachinelearning/webmcp/pull/311)
-- **W3C TPAC 2026, AI & Society proposal:** [Who Is the User When an AI Agent Uses the Web?](https://github.com/w3c/tpac2026-miniworkshops/issues/8)
+- **W3C TPAC 2026, AI & Society workshop proposal (not accepted):** [Who Is the User When an AI Agent Uses the Web?](https://github.com/w3c/tpac2026-miniworkshops/issues/8)
 - Exploring how emerging Web standards can preserve user intent, interoperability, and meaningful human control as AI agents increasingly act on the Web.
 
 ## Selected Open-Source Work
